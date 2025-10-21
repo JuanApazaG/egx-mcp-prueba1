@@ -1,11 +1,12 @@
 """
-FastMCP quickstart example.
+FastMCP quickstart example with Turbo Chatbot integration.
 
 cd to the `examples/snippets/clients` directory and run:
     uv run server fastmcp_quickstart stdio
 """
 
 from mcp.server.fastmcp import FastMCP
+from turbo_chatbot import call_turbo_chatbot
 
 # Create an MCP server
 mcp = FastMCP("Demo")
@@ -36,3 +37,19 @@ def greet_user(name: str, style: str = "friendly") -> str:
     }
 
     return f"{styles.get(style, styles['friendly'])} for someone named {name}."
+
+
+# Add Turbo Chatbot tool
+@mcp.tool()
+def turbo_chat(message: str) -> str:
+    """
+    Send a message to the Turbo chatbot and get a response.
+    The user only needs to provide the message - location and session data are handled automatically.
+    
+    Args:
+        message: The message to send to the chatbot
+        
+    Returns:
+        The chatbot's response
+    """
+    return call_turbo_chatbot(message)
